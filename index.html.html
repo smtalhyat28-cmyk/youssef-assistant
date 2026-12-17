@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساعد يوسف | Youssef Assistant</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tajawal & Inter & Noto Sans for multilingual support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'Inter', 'Noto Sans JP', 'Noto Sans Devanagari', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --aura-color: rgba(56, 189, 248, 0.35);
+      --aura-secondary: rgba(99, 102, 241, 0.25);
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #0f172a, #0b1120 45%, #070b14 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.6s ease;
+    }
+
+    body.mode-psych {
+      background: radial-gradient(circle at top right, #0c1f2e, #0b1726 45%, #071019 100%);
+    }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .glass-strong {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    /* Ambient Aura behind the animated face */
+    .face-aura {
+      background: radial-gradient(circle, var(--aura-color) 0%, var(--aura-secondary) 45%, transparent 72%);
+      transition: background 0.7s ease, transform 0.7s ease;
+      filter: blur(24px);
+    }
+
+    /* Subtle idle breathing animation */
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.012); }
+    }
+    .face-breathe {
+      animation: breathe 4.2s ease-in-out infinite;
+    }
+
+    /* Shaking animation for scared / angry / ecstatic */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-3px) rotate(-0.8deg); }
+      40% { transform: translateX(3px) rotate(0.8deg); }
+      60% { transform: translateX(-2px) rotate(-0.5deg); }
+      80% { transform: translateX(2px) rotate(0.5deg); }
+    }
+    .face-shake {
+      animation: gentleShake 0.45s ease-in-out infinite;
+    }
+
+    /* Excited bounce */
+    @keyframes happyBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.03); }
+    }
+    .face-bounce {
+      animation: happyBounce 0.9s ease-in-out infinite;
+    }
+
+    /* SVG smooth transitions */
+    #cartoon-face svg path,
+    #cartoon-face svg ellipse,
+    #cartoon-face svg circle,
+    #cartoon-face svg g {
+      transition: all 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Floating emotion particles */
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(-38px) scale(1.15); opacity: 0; }
+    }
+    .float-particle {
+      animation: floatUp 1.8s ease-out infinite;
+    }
+
+    /* Sweat drop animation */
+    @keyframes sweatFall {
+      0% { transform: translateY(0); opacity: 0; }
+      30% { opacity: 0.95; }
+      100% { transform: translateY(18px); opacity: 0; }
+    }
+    .sweat-anim {
+      animation: sweatFall 1.5s ease-in infinite;
+    }
+
+    /* Tear drop animation */
+    @keyframes tearFall {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(26px) scale(1.05); opacity: 0; }
+    }
+    .tear-anim {
+      animation: tearFall 1.4s ease-in infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.3);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+
+    /* Typing dots */
+    @keyframes dotPulse {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+    .typing-dot:nth-child(1) { animation: dotPulse 1.2s infinite 0s; }
+    .typing-dot:nth-child(2) { animation: dotPulse 1.2s infinite 0.2s; }
+    .typing-dot:nth-child(3) { animation: dotPulse 1.2s infinite 0.4s; }
+
+    /* Speaking mouth animation */
+    @keyframes talkMouth {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.35); }
+    }
+    .speaking #mouth-group {
+      transform-origin: 150px 195px;
+      animation: talkMouth 0.22s ease-in-out infinite;
+    }
+
+    /* Message fade in */
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-in {
+      animation: msgIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- TOP SUPPORTERS & CREDITS BAR -->
+  <div class="w-full bg-gradient-to-r from-indigo-950/90 via-slate-900/95 to-teal-950/90 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span class="inline-flex items-center gap-1.5 text-amber-300 font-bold">
+          <i class="fa-solid fa-crown text-[11px]"></i>
+          <span id="supporters-label">الداعمون والشكر:</span>
+        </span>
+        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-100 font-medium">
+          <i class="fa-solid fa-star text-amber-400 text-[10px] me-1"></i>
+          <span id="supporter-1">هارون همام</span>
+        </span>
+        <span class="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-100 font-medium">
+          <i class="fa-solid fa-star text-sky-400 text-[10px] me-1"></i>
+          <span id="supporter-2">يوسف حازم</span>
+        </span>
+        <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-rose-500/20 to-amber-500/20 border border-amber-400/30 text-amber-200 font-semibold">
+          <i class="fa-solid fa-heart text-rose-400 text-[10px] me-1"></i>
+          <span id="special-thanks">وشكر خاص وكبير لأخي الكبير</span>
+        </span>
+      </div>
+      <button onclick="openSupportersModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white transition text-xs font-medium cursor-pointer">
+        <i class="fa-solid fa-sparkles text-amber-300"></i>
+        <span id="credits-btn-text">لوحة الشكر</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="sticky top-0 z-30 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/25">
+          <i class="fa-solid fa-face-smile-beam text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 id="brand-title" class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">مساعد يوسف</h1>
+          <p id="brand-subtitle" class="text-[11px] sm:text-xs text-slate-300">رفيقك الذكي للحوارات والدعم النفسي</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Language Selector -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Modes -->
+        <div class="flex items-center p-1 rounded-xl bg-slate-900/70 border border-white/10">
+          <button id="mode-general-btn" onclick="setMode('general')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-sky-500/25 text-sky-200 border border-sky-400/30 cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-comments"></i>
+            <span id="mode-general-text">حوارات عامة</span>
+          </button>
+          <button id="mode-psych-btn" onclick="setMode('psych')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white border border-transparent cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            <span id="mode-psych-text">دعم نفسي</span>
+          </button>
+        </div>
+
+        <!-- 7 Languages Dropdown -->
+        <div class="relative">
+          <label for="lang-select" class="sr-only">Language</label>
+          <select id="lang-select" onchange="changeLanguage(this.value)" class="appearance-none bg-slate-900/85 hover:bg-slate-800/90 border border-white/15 text-slate-100 text-xs sm:text-sm font-semibold rounded-xl ps-3 pe-8 py-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="tr">Türkçe</option>
+            <option value="fr">Français</option>
+            <option value="hi">हिन्दी</option>
+            <option value="es">Español</option>
+          </select>
+          <i class="fa-solid fa-globe text-sky-400 text-xs absolute top-1/2 -translate-y-1/2 end-2.5 pointer-events-none"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT GRID -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+
+    <!-- LEFT/START COLUMN: ANIMATED CARTOON FACE & EMOTION CONTROLS -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+      <!-- Face Stage Card -->
+      <div class="glass rounded-3xl p-4 sm:p-6 relative overflow-hidden shadow-2xl">
+        <!-- Emotion Ambient Aura -->
+        <div id="face-aura" class="face-aura absolute inset-4 rounded-full pointer-events-none"></div>
+
+        <!-- Top status row -->
+        <div class="relative z-10 flex items-center justify-between gap-2 mb-3">
+          <div id="current-emotion-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/70 border border-white/10 text-xs font-bold text-sky-200">
+            <span id="emotion-emoji">😌</span>
+            <span id="emotion-name">طبيعي / هادئ</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <!-- Upload Reference Photo Button -->
+            <input type="file" id="ref-photo-input" accept="image/*" class="hidden" onchange="handleRefPhotoUpload(event)" />
+            <button onclick="document.getElementById('ref-photo-input').click()" title="Upload reference face" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-medium text-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-camera text-sky-300"></i>
+              <span id="upload-ref-text">صورة الوجه</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Reference Photo Preview Pill (if user uploads later) -->
+        <div id="ref-photo-preview-wrap" class="hidden relative z-10 mb-2 flex items-center justify-between px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/25 text-xs">
+          <div class="flex items-center gap-2">
+            <img id="ref-photo-img" src="" alt="Reference" class="w-7 h-7 rounded-full object-cover border border-white/30" />
+            <span id="ref-photo-note" class="text-sky-100 font-medium">تم حفظ صورتك المرجعية للمقارنة</span>
+          </div>
+          <button onclick="clearRefPhoto()" class="text-slate-300 hover:text-rose-300 transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- THE EXPRESSIVE LIGHT-CARTOON FACE (SVG) -->
+        <div id="cartoon-face" class="relative z-10 flex items-center justify-center py-2 select-none">
+          <div id="face-motion-wrapper" class="face-breathe relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+            <!-- Floating Emotion Particles Layer -->
+            <div id="emotion-particles" class="absolute inset-0 pointer-events-none overflow-visible"></div>
+
+            <svg id="youssef-svg" viewBox="0 0 300 300" class="w-full h-full drop-shadow-2xl">
+              <defs>
+                <!-- Soft skin gradient -->
+                <radialGradient id="skinGrad" cx="50%" cy="40%" r="58%">
+                  <stop offset="0%" stop-color="#FFE0C2" />
+                  <stop offset="70%" stop-color="#F6C59F" />
+                  <stop offset="100%" stop-color="#E5AC82" />
+                </radialGradient>
+                <!-- Hair gradient -->
+                <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="100%" stop-color="#1E293B" />
+                </linearGradient>
+                <!-- Blush gradient -->
+                <radialGradient id="blushGrad">
+                  <stop offset="0%" stop-color="#FB7185" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#FB7185" stop-opacity="0" />
+                </radialGradient>
+                <!-- Shirt gradient -->
+                <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#4F46E5" />
+                </linearGradient>
+              </defs>
+
+              <!-- Neck & Shoulders (Light Cartoon) -->
+              <path d="M 92 260 Q 150 225 208 260 L 222 298 L 78 298 Z" fill="url(#shirtGrad)" />
+              <rect x="131" y="218" width="38" height="36" rx="14" fill="#E9B28B" />
+
+              <!-- Back Hair -->
+              <path d="M 76 135 C 68 78, 108 38, 150 38 C 192 38, 232 78, 224 135 C 228 165, 220 190, 210 195 L 90 195 C 80 190, 72 165, 76 135 Z" fill="#1E293B" />
+
+              <!-- Ears -->
+              <ellipse cx="78" cy="148" rx="13" ry="18" fill="#F0BA92" stroke="#D79B72" stroke-width="2" />
+              <ellipse cx="222" cy="148" rx="13" ry="18" fill="#F0BA92" stroke="#D79B72" stroke-width="2" />
+              <ellipse cx="80" cy="148" rx="6" ry="9" fill="#DFA279" />
+              <ellipse cx="220" cy="148" rx="6" ry="9" fill="#DFA279" />
+
+              <!-- Head Base -->
+              <path d="M 84 128 C 84 68, 118 52, 150 52 C 182 52, 216 68, 216 128 C 216 196, 186 232, 150 232 C 114 232, 84 196, 84 128 Z" fill="url(#skinGrad)" stroke="#DC9E74" stroke-width="2.5" />
+
+              <!-- Soft Forehead Highlight -->
+              <ellipse cx="132" cy="96" rx="22" ry="9" fill="#FFF3E6" opacity="0.35" transform="rotate(-12 132 96)" />
+
+              <!-- Cheeks Blush -->
+              <ellipse id="blush-left" cx="106" cy="170" rx="19" ry="11" fill="url(#blushGrad)" opacity="0.35" />
+              <ellipse id="blush-right" cx="194" cy="170" rx="19" ry="11" fill="url(#blushGrad)" opacity="0.35" />
+
+              <!-- Subtle Cartoon Hair Bangs -->
+              <path d="M 82 122 C 80 65, 116 36, 154 38 C 194 40, 222 68, 218 122 C 208 98, 194 84, 178 82 C 166 96, 152 102, 138 86 C 122 98, 102 104, 82 122 Z" fill="url(#hairGrad)" />
+              <path d="M 118 56 Q 145 46 174 58" stroke="#64748B" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5" />
+
+              <!-- Eyebrows -->
+              <path id="brow-left" d="M 103 118 Q 119 112 134 117" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" fill="none" />
+              <path id="brow-right" d="M 166 117 Q 181 112 197 118" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" fill="none" />
+
+              <!-- Eyes Group (open eyes / happy arcs / sleepy / shocked) -->
+              <g id="eyes-open">
+                <!-- Left Eye -->
+                <g id="eye-left-wrap">
+                  <ellipse id="eye-left-white" cx="119" cy="142" rx="16" ry="16" fill="#FFFFFF" stroke="#2D3748" stroke-width="2.5" />
+                  <g id="pupil-left">
+                    <circle cx="119" cy="142" r="8.5" fill="#1E293B" />
+                    <circle cx="122" cy="138" r="3.2" fill="#FFFFFF" />
+                    <circle cx="115" cy="146" r="1.4" fill="#FFFFFF" opacity="0.8" />
+                  </g>
+                  <!-- Upper eyelid for blinking/sleepy -->
+                  <path id="lid-left" d="M 102 142 Q 119 124 136 142 L 136 122 L 102 122 Z" fill="#F5C39D" opacity="0" />
+                </g>
+
+                <!-- Right Eye -->
+                <g id="eye-right-wrap">
+                  <ellipse id="eye-right-white" cx="181" cy="142" rx="16" ry="16" fill="#FFFFFF" stroke="#2D3748" stroke-width="2.5" />
+                  <g id="pupil-right">
+                    <circle cx="181" cy="142" r="8.5" fill="#1E293B" />
+                    <circle cx="184" cy="138" r="3.2" fill="#FFFFFF" />
+                    <circle cx="177" cy="146" r="1.4" fill="#FFFFFF" opacity="0.8" />
+                  </g>
+                  <path id="lid-right" d="M 164 142 Q 181 124 198 142 L 198 122 L 164 122 Z" fill="#F5C39D" opacity="0" />
+                </g>
+              </g>
+
+              <!-- Happy / Laughing Closed Eyes (hidden by default) -->
+              <g id="eyes-happy" opacity="0">
+                <path d="M 104 144 Q 119 128 134 144" stroke="#1E293B" stroke-width="5" stroke-linecap="round" fill="none" />
+                <path d="M 166 144 Q 181 128 196 144" stroke="#1E293B" stroke-width="5" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- Loving Heart Eyes (hidden by default) -->
+              <g id="eyes-hearts" opacity="0">
+                <path d="M 119 152 C 119 152, 105 142, 105 135 C 105 130, 111 128, 115 132 L 119 136 L 123 132 C 127 128, 133 130, 133 135 C 133 142, 119 152, 119 152 Z" fill="#F43F5E" />
+                <path d="M 181 152 C 181 152, 167 142, 167 135 C 167 130, 173 128, 177 132 L 181 136 L 185 132 C 189 128, 195 130, 195 135 C 195 142, 181 152, 181 152 Z" fill="#F43F5E" />
+              </g>
+
+              <!-- Nose -->
+              <path d="M 149 152 Q 144 166 150 168 Q 155 168 156 164" stroke="#C98A62" stroke-width="2.6" stroke-linecap="round" fill="none" />
+
+              <!-- Mouth Group -->
+              <g id="mouth-group">
+                <path id="mouth-fill" d="M 134 190 Q 150 198 166 190 Q 150 198 134 190 Z" fill="#9F1239" opacity="0" />
+                <path id="mouth-line" d="M 134 190 Q 150 199 166 190" stroke="#7C2D12" stroke-width="4" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- Tears (for crying / touched) -->
+              <g id="tears-group" opacity="0">
+                <path class="tear-anim" d="M 110 156 Q 105 168 110 173 Q 115 168 110 156 Z" fill="#38BDF8" />
+                <path class="tear-anim" style="animation-delay: 0.55s;" d="M 190 156 Q 185 168 190 173 Q 195 168 190 156 Z" fill="#38BDF8" />
+              </g>
+
+              <!-- Sweat Drop (for anxious / nervous) -->
+              <g id="sweat-group" opacity="0">
+                <path class="sweat-anim" d="M 205 104 Q 199 116 205 121 Q 211 116 205 104 Z" fill="#7DD3FC" stroke="#0284C7" stroke-width="1" />
+              </g>
+
+              <!-- Anger Mark (for angry) -->
+              <g id="anger-mark" opacity="0" transform="translate(194, 72)">
+                <path d="M 0 8 Q 8 8 8 0 M 16 8 Q 8 8 8 0 M 0 12 Q 8 12 8 20 M 16 12 Q 8 12 8 20" stroke="#EF4444" stroke-width="3" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- Thinking Hand / Sparkle (for curious/thinking) -->
+              <g id="thinking-mark" opacity="0">
+                <circle cx="222" cy="82" r="5" fill="#FBBF24" />
+                <circle cx="234" cy="68" r="3" fill="#FDE68A" />
+                <text x="210" y="102" font-size="22" font-weight="bold" fill="#FBBF24">?</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <p id="cartoon-note" class="relative z-10 text-center text-[11px] text-slate-400 mt-1">
+          شخصية كرتونية تفاعلية مبدئية — يمكنك رفع صورة وجه مرجعية في أي وقت.
+        </p>
+      </div>
+
+      <!-- Emotion Test Panel (18 Human Emotions) -->
+      <div class="glass rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 id="emotions-panel-title" class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i>
+            <span>جرّب كل مشاعر الوجه (18 شعور)</span>
+          </h2>
+          <span id="emotions-hint" class="text-[10px] text-slate-400">يتفاعل تلقائياً مع الحوار</span>
+        </div>
+        <div id="emotion-buttons" class="grid grid-cols-3 sm:grid-cols-3 gap-1.5 sm:gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT/END COLUMN: AI CHAT INTERFACE -->
+    <section class="lg:col-span-7 flex flex-col glass rounded-3xl overflow-hidden shadow-2xl h-[620px] sm:h-[680px]">
+      <!-- Chat Header -->
+      <div class="px-4 sm:px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-slate-900/40">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <div>
+            <h3 id="chat-mode-title" class="text-sm font-bold text-white">وضع الحوارات العامة والمناقشات</h3>
+            <p id="chat-mode-desc" class="text-[11px] text-slate-300">جاهز لمناقشة أي فكرة أو موضوع بكل ذكاء وود.</p>
+          </div>
+        </div>
+        <button onclick="clearChat()" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white text-xs transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-rotate-right text-[11px]"></i>
+          <span id="clear-chat-text">محادثة جديدة</span>
+        </button>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <!-- Welcome message injected by JS -->
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="typing-indicator" class="hidden px-5 pb-2">
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-800/80 border border-white/10 text-xs text-slate-300">
+          <span id="thinking-label">مساعد يوسف يفكر ويتفاعل...</span>
+          <div class="flex items-center gap-1">
+            <span class="typing-dot w-1.5 h-1.5 rounded-full bg-sky-400 inline-block"></span>
+            <span class="typing-dot w-1.5 h-1.5 rounded-full bg-sky-400 inline-block"></span>
+            <span class="typing-dot w-1.5 h-1.5 rounded-full bg-sky-400 inline-block"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div id="quick-prompts" class="px-4 pb-2 flex flex-wrap gap-1.5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Input Area -->
+      <div class="p-3 sm:p-4 border-t border-white/10 bg-slate-900/50">
+        <form onsubmit="handleSendMessage(event)" class="flex items-end gap-2">
+          <textarea
+            id="user-input"
+            rows="1"
+            onkeydown="handleInputKeydown(event)"
+            placeholder="اكتب رسالتك هنا لمساعد يوسف..."
+            class="flex-1 resize-none rounded-2xl bg-slate-950/70 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/50 max-h-28 transition"
+          ></textarea>
+          <button
+            type="submit"
+            id="send-btn"
+            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-sky-500/25 transition active:scale-95 cursor-pointer shrink-0"
+          >
+            <i class="fa-solid fa-paper-plane text-sm"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- SUPPORTERS CELEBRATION MODAL -->
+  <div id="supporters-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="glass-strong rounded-3xl max-w-md w-full p-6 relative border border-amber-400/25 shadow-2xl">
+      <button onclick="closeSupportersModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="text-center mb-5">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-amber-400/30 to-rose-500/30 border border-amber-300/40 flex items-center justify-center">
+          <i class="fa-solid fa-crown text-amber-300 text-2xl"></i>
+        </div>
+        <h3 id="modal-title" class="text-xl font-extrabold text-white">لوحة الداعمين والشكر الخاص</h3>
+        <p id="modal-subtitle" class="text-xs text-slate-300 mt-1">كل التقدير والمحبة لمن ساهم ودعم مشروع مساعد يوسف</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div>
+            <p class="font-bold text-white" id="modal-s1">هارون همام</p>
+            <p class="text-xs text-slate-400" id="modal-s-role">داعم مميز</p>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div>
+            <p class="font-bold text-white" id="modal-s2">يوسف حازم</p>
+            <p class="text-xs text-slate-400" id="modal-s-role2">داعم مميز</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-rose-500/15 via-amber-500/15 to-indigo-500/15 border border-amber-400/35 text-center">
+          <i class="fa-solid fa-heart text-rose-400 text-lg mb-1"></i>
+          <p class="font-extrabold text-amber-200 text-sm sm:text-base" id="modal-brother">وشكر خاص وكبير لأخي الكبير</p>
+          <p class="text-xs text-slate-300 mt-1" id="modal-brother-note">سندنا الدائم ومصدر الإلهام الأول في هذا المشروع</p>
+        </div>
+      </div>
+
+      <button onclick="closeSupportersModal()" id="modal-close-btn" class="mt-5 w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold transition cursor-pointer">
+        إغلاق
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MULTI-LANGUAGE DICTIONARY (7 LANGUAGES: ar, en, ja, tr, fr, hi, es)
+    // =========================================================================
+    const i18n = {
+      ar: {
+        dir: 'rtl',
+        brandTitle: 'مساعد يوسف',
+        brandSubtitle: 'رفيقك الذكي للحوارات والدعم النفسي',
+        supportersLabel: 'الداعمون والشكر:',
+        supporter1: 'هارون همام',
+        supporter2: 'يوسف حازم',
+        specialThanks: 'وشكر خاص وكبير لأخي الكبير',
+        creditsBtn: 'لوحة الشكر',
+        modeGeneral: 'حوارات عامة',
+        modePsych: 'دعم نفسي',
+        chatGeneralTitle: 'وضع الحوارات العامة والمناقشات',
+        chatGeneralDesc: 'جاهز لمناقشة أي فكرة أو موضوع بكل ذكاء وود.',
+        chatPsychTitle: 'وضع الحوارات النفسية والدعم العاطفي',
+        chatPsychDesc: 'مساحة آمنة وهادئة للفضفضة والاستماع بتعاطف وتفهّم.',
+        clearChat: 'محادثة جديدة',
+        uploadRef: 'صورة الوجه',
+        refNote: 'تم حفظ صورتك المرجعية للمقارنة',
+        cartoonNote: 'شخصية كرتونية تفاعلية مبدئية — يمكنك رفع صورة وجه مرجعية في أي وقت.',
+        emotionsPanelTitle: 'جرّب كل مشاعر الوجه (18 شعور)',
+        emotionsHint: 'يتفاعل تلقائياً مع الحوار',
+        inputPlaceholder: 'اكتب رسالتك هنا لمساعد يوسف...',
+        thinkingLabel: 'مساعد يوسف يفكر ويتفاعل...',
+        modalTitle: 'لوحة الداعمين والشكر الخاص',
+        modalSubtitle: 'كل التقدير والمحبة لمن ساهم ودعم مشروع مساعد يوسف',
+        modalRole: 'داعم مميز',
+        modalBrotherNote: 'سندنا الدائم ومصدر الإلهام الأول في هذا المشروع',
+        close: 'إغلاق',
+        welcomeGeneral: 'أهلاً بك يا صديقي! أنا **مساعد يوسف** 😊. يسعدني جداً التحدث معك ومناقشة أي موضوع أو فكرة تدور في بالك. ولاحظ كيف تتغير تعابير وجهي مع مشاعرنا في الحوار!',
+        welcomePsych: 'مرحباً بك في هذه المساحة الآمنة والهادئة 💙. أنا **مساعد يوسف**، هنا لأستمع لك بقلب مفتوح وبدون أي حكم. أخبرني، كيف تشعر اليوم؟',
+        quickGeneral: ['خلينا نناقش فكرة جديدة', 'أشعر بملل، احكيلي شيء ممتع', 'كيف أطور نفسي؟'],
+        quickPsych: ['أشعر بتوتر وقلق اليوم', 'محتاج أفضفض شوي', 'كيف أرتاح نفسياً؟'],
+        emotions: {
+          neutral: 'طبيعي / هادئ', happy: 'سعادة', ecstatic: 'فرح شديد', excited: 'حماس',
+          sad: 'حزن', crying: 'تأثر / بكاء', empathetic: 'تعاطف', angry: 'غضب',
+          anxious: 'توتر / قلق', surprised: 'دهشة', shy: 'خجل', thinking: 'تفكير / فضول',
+          confused: 'حيرة', relieved: 'راحة وطمأنينة', scared: 'خوف', proud: 'فخر وثقة',
+          loving: 'ود / حب', sleepy: 'ملل / نعاس'
+        }
+      },
+      en: {
+        dir: 'ltr',
+        brandTitle: 'Youssef Assistant',
+        brandSubtitle: 'Your AI Companion for Talks & Emotional Support',
+        supportersLabel: 'Supporters & Thanks:',
+        supporter1: 'Haroon Humam',
+        supporter2: 'Youssef Hazem',
+        specialThanks: 'Special big thanks to my older brother',
+        creditsBtn: 'Credits',
+        modeGeneral: 'General Chat',
+        modePsych: 'Emotional Support',
+        chatGeneralTitle: 'General Discussion Mode',
+        chatGeneralDesc: 'Ready to explore any topic or idea with warmth and intelligence.',
+        chatPsychTitle: 'Psychological Support & Safe Space',
+        chatPsychDesc: 'A calm, judgment-free space to share your feelings and feel heard.',
+        clearChat: 'New Chat',
+        uploadRef: 'Face Photo',
+        refNote: 'Reference photo saved for comparison',
+        cartoonNote: 'Interactive starter cartoon face — you can upload a reference photo anytime.',
+        emotionsPanelTitle: 'Try All Facial Emotions (18)',
+        emotionsHint: 'Auto-reacts to chat',
+        inputPlaceholder: 'Type your message to Youssef Assistant...',
+        thinkingLabel: 'Youssef Assistant is thinking...',
+        modalTitle: 'Supporters & Special Thanks',
+        modalSubtitle: 'With heartfelt gratitude to everyone supporting Youssef Assistant',
+        modalRole: 'Valued Supporter',
+        modalBrotherNote: 'Our constant pillar of support and first inspiration',
+        close: 'Close',
+        welcomeGeneral: 'Hello my friend! I am **Youssef Assistant** 😊. I am excited to chat and discuss any topic with you. Watch my face react dynamically as we talk!',
+        welcomePsych: 'Welcome to this safe and calm space 💙. I am **Youssef Assistant**, here to listen with empathy and zero judgment. How are you feeling today?',
+        quickGeneral: ["Let's discuss a cool idea", 'Tell me something fun', 'How can I grow daily?'],
+        quickPsych: ['I feel anxious today', 'I just need to vent', 'How can I calm my mind?'],
+        emotions: {
+          neutral: 'Calm / Neutral', happy: 'Happy', ecstatic: 'Laughing', excited: 'Excited',
+          sad: 'Sad', crying: 'Touched / Crying', empathetic: 'Empathetic', angry: 'Angry',
+          anxious: 'Anxious', surprised: 'Surprised', shy: 'Shy / Blushing', thinking: 'Thinking',
+          confused: 'Confused', relieved: 'Relieved', scared: 'Scared', proud: 'Proud',
+          loving: 'Loving', sleepy: 'Sleepy / Bored'
+        }
+      },
+      ja: {
+        dir: 'ltr',
+        brandTitle: 'ユセフ・アシスタント',
+        brandSubtitle: '対話と心のサポートのためのAIパートナー',
+        supportersLabel: 'サポーター＆感謝:',
+        supporter1: 'ハールーン・フマム',
+        supporter2: 'ユセフ・ハゼム',
+        specialThanks: 'そしてお兄ちゃんへ心から大きな感謝を',
+        creditsBtn: 'クレジット',
+        modeGeneral: '一般トーク',
+        modePsych: '心のサポート',
+        chatGeneralTitle: '一般トーク・ディスカッションモード',
+        chatGeneralDesc: 'どんなテーマやアイデアでも楽しくお話ししましょう。',
+        chatPsychTitle: '心理サポート＆安心スペース',
+        chatPsychDesc: '否定せず、優しくあなたの気持ちに寄り添います。',
+        clearChat: '新しい会話',
+        uploadRef: '顔写真',
+        refNote: '参考写真が保存されました',
+        cartoonNote: 'インタラクティブなカートゥーン顔 — いつでも参考写真をアップロードできます。',
+        emotionsPanelTitle: 'すべての感情を試す (18種類)',
+        emotionsHint: '会話に合わせて自動変化',
+        inputPlaceholder: 'メッセージを入力してください...',
+        thinkingLabel: '考えています...',
+        modalTitle: 'サポーター＆特別な感謝',
+        modalSubtitle: 'ユセフ・アシスタントを支えてくれた皆さんへ',
+        modalRole: '特別サポーター',
+        modalBrotherNote: 'いつも支えてくれる最高のインスピレーション',
+        close: '閉じる',
+        welcomeGeneral: 'こんにちは！**ユセフ・アシスタント**です 😊。何でも気軽に話しかけてくださいね。会話に合わせて表情が変わります！',
+        welcomePsych: '安心できる静かなスペースへようこそ 💙。今の気持ちをそのまま教えてくださいね。',
+        quickGeneral: ['面白いアイデアを話そう', '何か楽しい話を聞かせて', '自己成長のコツは？'],
+        quickPsych: ['今日は少し不安です', '話を聞いてほしい', '心を落ち着かせる方法は？'],
+        emotions: {
+          neutral: '穏やか', happy: '嬉しい', ecstatic: '大笑い', excited: 'ワクワク',
+          sad: '悲しい', crying: '感動・涙', empathetic: '共感', angry: '怒り',
+          anxious: '不安・緊張', surprised: '驚き', shy: '照れ', thinking: '考え中',
+          confused: '困惑', relieved: '安心', scared: '恐怖', proud: '誇り',
+          loving: '愛情', sleepy: '眠い・退屈'
+        }
+      },
+      tr: {
+        dir: 'ltr',
+        brandTitle: 'Yusuf Asistan',
+        brandSubtitle: 'Sohbet ve Duygusal Destek için Yapay Zeka Dostun',
+        supportersLabel: 'Destekçiler ve Teşekkürler:',
+        supporter1: 'Harun Humam',
+        supporter2: 'Yusuf Hazem',
+        specialThanks: 'Ve abime çok özel ve büyük teşekkürler',
+        creditsBtn: 'Teşekkürler',
+        modeGeneral: 'Genel Sohbet',
+        modePsych: 'Psikolojik Destek',
+        chatGeneralTitle: 'Genel Sohbet ve Tartışma Modu',
+        chatGeneralDesc: 'Her türlü fikir ve konuyu keyifle konuşmaya hazırım.',
+        chatPsychTitle: 'Psikolojik Destek ve Güvenli Alan',
+        chatPsychDesc: 'Seni yargılamadan, şefkatle dinleyen sakin bir alan.',
+        clearChat: 'Yeni Sohbet',
+        uploadRef: 'Yüz Fotoğrafı',
+        refNote: 'Referans fotoğraf kaydedildi',
+        cartoonNote: 'Etkileşimli çizgi yüz — istediğin zaman referans fotoğraf yükleyebilirsin.',
+        emotionsPanelTitle: 'Tüm Duyguları Dene (18)',
+        emotionsHint: 'Sohbette otomatik değişir',
+        inputPlaceholder: 'Yusuf Asistan’a mesajını yaz...',
+        thinkingLabel: 'Yusuf Asistan düşünüyor...',
+        modalTitle: 'Destekçiler ve Özel Teşekkür',
+        modalSubtitle: 'Bu projeye destek olan herkese sonsuz teşekkürler',
+        modalRole: 'Değerli Destekçi',
+        modalBrotherNote: 'Her zaman yanımızda olan en büyük ilham kaynağımız',
+        close: 'Kapat',
+        welcomeGeneral: 'Merhaba dostum! Ben **Yusuf Asistan** 😊. Seninle her konuda sohbet etmekten mutluluk duyarım. Yüz ifadelerim duygularımızla birlikte değişiyor!',
+        welcomePsych: 'Bu güvenli ve sakin alana hoş geldin 💙. Seni yargılamadan dinlemek için buradayım. Bugün nasıl hissediyorsun?',
+        quickGeneral: ['Yeni bir fikir tartışalım', 'Bana eğlenceli bir şey anlat', 'Kendimi nasıl geliştirebilirim?'],
+        quickPsych: ['Bugün biraz kaygılıyım', 'Sadece içimi dökmek istiyorum', 'Zihnimi nasıl rahatlatırım?'],
+        emotions: {
+          neutral: 'Sakin', happy: 'Mutlu', ecstatic: 'Çok Mutlu', excited: 'Heyecanlı',
+          sad: 'Üzgün', crying: 'Duygusal / Ağlama', empathetic: 'Empatik', angry: 'Kızgın',
+          anxious: 'Endişeli', surprised: 'Şaşkın', shy: 'Utangaç', thinking: 'Düşünceli',
+          confused: 'Kafası Karışık', relieved: 'Rahatlamış', scared: 'Korkmuş', proud: 'Gururlu',
+          loving: 'Sevgi Dolu', sleepy: 'Uykulu / Sıkılmış'
+        }
+      },
+      fr: {
+        dir: 'ltr',
+        brandTitle: 'Assistant Youssef',
+        brandSubtitle: 'Votre compagnon IA pour discussions et soutien émotionnel',
+        supportersLabel: 'Soutiens & Remerciements :',
+        supporter1: 'Haroon Humam',
+        supporter2: 'Youssef Hazem',
+        specialThanks: 'Et un immense merci spécial à mon grand frère',
+        creditsBtn: 'Crédits',
+        modeGeneral: 'Discussion',
+        modePsych: 'Soutien Psy',
+        chatGeneralTitle: 'Mode Discussion Générale',
+        chatGeneralDesc: 'Prêt à échanger sur tous vos sujets et idées.',
+        chatPsychTitle: 'Soutien Psychologique & Espace Sûr',
+        chatPsychDesc: 'Un espace calme et bienveillant pour vous exprimer librement.',
+        clearChat: 'Nouveau Chat',
+        uploadRef: 'Photo Visage',
+        refNote: 'Photo de référence enregistrée',
+        cartoonNote: 'Visage cartoon interactif — vous pouvez importer une photo de référence.',
+        emotionsPanelTitle: 'Tester toutes les émotions (18)',
+        emotionsHint: 'Réagit automatiquement',
+        inputPlaceholder: 'Écrivez votre message à Assistant Youssef...',
+        thinkingLabel: 'Assistant Youssef réfléchit...',
+        modalTitle: 'Soutiens & Remerciements Spéciaux',
+        modalSubtitle: 'Merci du fond du cœur à tous ceux qui soutiennent ce projet',
+        modalRole: 'Soutien Précieux',
+        modalBrotherNote: 'Notre pilier constant et notre première source d’inspiration',
+        close: 'Fermer',
+        welcomeGeneral: 'Bonjour mon ami ! Je suis **Assistant Youssef** 😊. Ravi de discuter avec vous de tout sujet. Regardez mon visage s’animer au fil de notre conversation !',
+        welcomePsych: 'Bienvenue dans cet espace calme et sûr 💙. Je suis là pour vous écouter avec empathie. Comment vous sentez-vous aujourd’hui ?',
+        quickGeneral: ['Discutons d’une idée', 'Raconte-moi quelque chose de sympa', 'Comment progresser ?'],
+        quickPsych: ['Je me sens anxieux aujourd’hui', 'J’ai besoin de parler', 'Comment apaiser mon esprit ?'],
+        emotions: {
+          neutral: 'Calme', happy: 'Heureux', ecstatic: 'Hilare', excited: 'Enthousiaste',
+          sad: 'Triste', crying: 'Ému / Pleurs', empathetic: 'Empathique', angry: 'En colère',
+          anxious: 'Anxieux', surprised: 'Surpris', shy: 'Timide', thinking: 'Pensif',
+          confused: 'Confus', relieved: 'Soulagé', scared: 'Effrayé', proud: 'Fier',
+          loving: 'Affectueux', sleepy: 'Fatigué / Ennuyé'
+        }
+      },
+      hi: {
+        dir: 'ltr',
+        brandTitle: 'यूसुफ असिस्टेंट',
+        brandSubtitle: 'बातचीत और भावनात्मक सहारे के लिए आपका AI साथी',
+        supportersLabel: 'समर्थक और धन्यवाद:',
+        supporter1: 'हारून हुमाम',
+        supporter2: 'यूसुफ हाज़िम',
+        specialThanks: 'और मेरे बड़े भाई को विशेष और बड़ा धन्यवाद',
+        creditsBtn: 'धन्यवाद सूची',
+        modeGeneral: 'सामान्य बातचीत',
+        modePsych: 'मानसिक सहारा',
+        chatGeneralTitle: 'सामान्य बातचीत और चर्चा मोड',
+        chatGeneralDesc: 'किसी भी विषय या विचार पर खुलकर बात करने के लिए तैयार।',
+        chatPsychTitle: 'मानसिक सहारा और सुरक्षित स्थान',
+        chatPsychDesc: 'बिना किसी जजमेंट के आपकी बातें सुनने वाला शांत स्थान।',
+        clearChat: 'नई चैट',
+        uploadRef: 'चेहरे की फोटो',
+        refNote: 'संदर्भ फोटो सहेजी गई',
+        cartoonNote: 'इंटरैक्टिव कार्टून चेहरा — आप कभी भी संदर्भ फोटो अपलोड कर सकते हैं।',
+        emotionsPanelTitle: 'सभी भावनाओं का परीक्षण करें (18)',
+        emotionsHint: 'बातचीत के साथ अपने-आप बदलती है',
+        inputPlaceholder: 'अपना संदेश यहाँ लिखें...',
+        thinkingLabel: 'यूसुफ असिस्टेंट सोच रहा है...',
+        modalTitle: 'समर्थक और विशेष धन्यवाद',
+        modalSubtitle: 'यूसुफ असिस्टेंट का साथ देने वाले सभी लोगों का दिल से धन्यवाद',
+        modalRole: 'विशेष समर्थक',
+        modalBrotherNote: 'हमारा सबसे बड़ा सहारा और पहली प्रेरणा',
+        close: 'बंद करें',
+        welcomeGeneral: 'नमस्ते दोस्त! मैं **यूसुफ असिस्टेंट** हूँ 😊। आपसे किसी भी विषय पर बात करके खुशी होगी। मेरे चेहरे के भाव देखें!',
+        welcomePsych: 'इस शांत और सुरक्षित स्थान पर आपका स्वागत है 💙। आज आप कैसा महसूस कर रहे हैं?',
+        quickGeneral: ['किसी नए विचार पर बात करें', 'कुछ मज़ेदार बताओ', 'खुद को कैसे बेहतर बनाऊं?'],
+        quickPsych: ['आज थोड़ी चिंता हो रही है', 'मुझे मन की बात कहनी है', 'मन को शांत कैसे करूँ?'],
+        emotions: {
+          neutral: 'शांत', happy: 'खुश', ecstatic: 'हँसमुख', excited: 'उत्साहित',
+          sad: 'उदास', crying: 'भावुक / रोना', empathetic: 'सहानुभूति', angry: 'गुस्सा',
+          anxious: 'चिंतित', surprised: 'हैरान', shy: 'शर्मीला', thinking: 'सोच रहा',
+          confused: 'उलझन', relieved: 'राहत', scared: 'डरा हुआ', proud: 'गर्व',
+          loving: 'प्यार भरा', sleepy: 'नींद / बोर'
+        }
+      },
+      es: {
+        dir: 'ltr',
+        brandTitle: 'Asistente Youssef',
+        brandSubtitle: 'Tu compañero IA para charlas y apoyo emocional',
+        supportersLabel: 'Patrocinadores y Gracias:',
+        supporter1: 'Haroon Humam',
+        supporter2: 'Youssef Hazem',
+        specialThanks: 'Y un agradecimiento muy especial a mi hermano mayor',
+        creditsBtn: 'Créditos',
+        modeGeneral: 'Charla General',
+        modePsych: 'Apoyo Emocional',
+        chatGeneralTitle: 'Modo de Charla y Debate General',
+        chatGeneralDesc: 'Listo para hablar de cualquier tema o idea con cercanía.',
+        chatPsychTitle: 'Apoyo Psicológico y Espacio Seguro',
+        chatPsychDesc: 'Un lugar tranquilo y sin juicios para expresar lo que sientes.',
+        clearChat: 'Nuevo Chat',
+        uploadRef: 'Foto del Rostro',
+        refNote: 'Foto de referencia guardada',
+        cartoonNote: 'Rostro cartoon interactivo — puedes subir una foto de referencia cuando quieras.',
+        emotionsPanelTitle: 'Prueba todas las emociones (18)',
+        emotionsHint: 'Reacciona automáticamente',
+        inputPlaceholder: 'Escribe tu mensaje para Asistente Youssef...',
+        thinkingLabel: 'Asistente Youssef está pensando...',
+        modalTitle: 'Patrocinadores y Agradecimiento Especial',
+        modalSubtitle: 'Gracias de corazón a quienes apoyan este proyecto',
+        modalRole: 'Gran Apoyo',
+        modalBrotherNote: 'Nuestro pilar constante y primera inspiración',
+        close: 'Cerrar',
+        welcomeGeneral: '¡Hola amigo! Soy **Asistente Youssef** 😊. Me alegra mucho conversar contigo. ¡Mira cómo mi rostro expresa emociones mientras hablamos!',
+        welcomePsych: 'Bienvenido a este espacio seguro y tranquilo 💙. Estoy aquí para escucharte con empatía. ¿Cómo te sientes hoy?',
+        quickGeneral: ['Hablemos de una idea', 'Cuéntame algo divertido', '¿Cómo mejorar cada día?'],
+        quickPsych: ['Me siento ansioso hoy', 'Necesito desahogarme', '¿Cómo calmar mi mente?'],
+        emotions: {
+          neutral: 'Tranquilo', happy: 'Feliz', ecstatic: 'Riendo', excited: 'Emocionado',
+          sad: 'Triste', crying: 'Conmovido', empathetic: 'Empático', angry: 'Enojado',
+          anxious: 'Ansioso', surprised: 'Sorprendido', shy: 'Tímido', thinking: 'Pensando',
+          confused: 'Confundido', relieved: 'Aliviado', scared: 'Asustado', proud: 'Orgulloso',
+          loving: 'Cariñoso', sleepy: 'Soñoliento'
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. 18 HUMAN EMOTIONS CONFIGURATION (SVG Morphs, Aura Colors, Animations)
+    // =========================================================================
+    const emotionsConfig = {
+      neutral:    { emoji: '😌', aura: 'rgba(56,189,248,0.32)', aura2: 'rgba(99,102,241,0.22)', anim: 'face-breathe',
+                    browL: 'M 103 118 Q 119 112 134 117', browR: 'M 166 117 Q 181 112 197 118',
+                    mouthL: 'M 134 190 Q 150 198 166 190', mouthF: 'M 134 190 Q 150 198 166 190 Z', mouthFO: 0,
+                    eyes: 'open', eyeRY: 16, lidO: 0, blush: 0.3, tears: 0, sweat: 0, anger: 0, think: 0, particle: '' },
+      happy:      { emoji: '😊', aura: 'rgba(250,204,21,0.35)', aura2: 'rgba(56,189,248,0.2)', anim: 'face-breathe',
+                    browL: 'M 102 114 Q 118 106 135 113', browR: 'M 165 113 Q 182 106 198 114',
+                    mouthL: 'M 124 184 Q 150 212 176 184', mouthF: 'M 124 184 Q 150 212 176 184 Z', mouthFO: 0.85,
+                    eyes: 'happy', eyeRY: 15, lidO: 0, blush: 0.65, tears: 0, sweat: 0, anger: 0, think: 0, particle: '✨' },
+      ecstatic:   { emoji: '😂', aura: 'rgba(251,191,36,0.45)', aura2: 'rgba(244,63,94,0.22)', anim: 'face-bounce',
+                    browL: 'M 101 108 Q 118 98 135 108', browR: 'M 165 108 Q 182 98 199 108',
+                    mouthL: 'M 118 178 Q 150 226 182 178 Z', mouthF: 'M 118 178 Q 150 226 182 178 Z', mouthFO: 1,
+                    eyes: 'happy', eyeRY: 14, lidO: 0, blush: 0.85, tears: 0.5, sweat: 0, anger: 0, think: 0, particle: '🎉' },
+      excited:    { emoji: '🤩', aura: 'rgba(245,158,11,0.42)', aura2: 'rgba(52,211,153,0.25)', anim: 'face-bounce',
+                    browL: 'M 100 106 Q 118 96 135 106', browR: 'M 165 106 Q 182 96 200 106',
+                    mouthL: 'M 122 182 Q 150 218 178 182 Z', mouthF: 'M 122 182 Q 150 218 178 182 Z', mouthFO: 0.95,
+                    eyes: 'open', eyeRY: 20, lidO: 0, blush: 0.6, tears: 0, sweat: 0, anger: 0, think: 0, particle: '⭐' },
+      sad:        { emoji: '😔', aura: 'rgba(99,102,241,0.32)', aura2: 'rgba(51,65,85,0.4)', anim: 'face-breathe',
+                    browL: 'M 102 122 Q 118 118 135 109', browR: 'M 165 109 Q 182 118 198 122',
+                    mouthL: 'M 132 198 Q 150 183 168 198', mouthF: 'M 132 198 Q 150 183 168 198 Z', mouthFO: 0,
+                    eyes: 'open', eyeRY: 13, lidO: 0.3, blush: 0.1, tears: 0, sweat: 0, anger: 0, think: 0, particle: '' },
+      crying:     { emoji: '😢', aura: 'rgba(56,189,248,0.38)', aura2: 'rgba(59,130,246,0.3)', anim: 'face-breathe',
+                    browL: 'M 100 124 Q 116 116 135 106', browR: 'M 165 106 Q 184 116 200 124',
+                    mouthL: 'M 128 202 Q 150 180 172 202', mouthF: 'M 128 202 Q 150 180 172 202 Z', mouthFO: 0.65,
+                    eyes: 'open', eyeRY: 12, lidO: 0.35, blush: 0.35, tears: 1, sweat: 0, anger: 0, think: 0, particle: '💧' },
+      empathetic: { emoji: '🥺', aura: 'rgba(45,212,191,0.34)', aura2: 'rgba(99,102,241,0.22)', anim: 'face-breathe',
+                    browL: 'M 102 118 Q 118 112 135 108', browR: 'M 165 108 Q 182 112 198 118',
+                    mouthL: 'M 132 191 Q 150 202 168 191', mouthF: 'M 132 191 Q 150 202 168 191 Z', mouthFO: 0,
+                    eyes: 'open', eyeRY: 17, lidO: 0, blush: 0.55, tears: 0, sweat: 0, anger: 0, think: 0, particle: '💙' },
+      angry:      { emoji: '😠', aura: 'rgba(239,68,68,0.42)', aura2: 'rgba(185,28,28,0.25)', anim: 'face-shake',
+                    browL: 'M 102 108 Q 120 116 136 126', browR: 'M 164 126 Q 180 116 198 108',
+                    mouthL: 'M 128 196 Q 150 182 172 196', mouthF: 'M 128 196 Q 150 182 172 196 Z', mouthFO: 0.75,
+                    eyes: 'open', eyeRY: 12, lidO: 0.25, blush: 0.5, tears: 0, sweat: 0, anger: 1, think: 0, particle: '🔥' },
+      anxious:    { emoji: '😰', aura: 'rgba(56,189,248,0.28)', aura2: 'rgba(148,163,184,0.35)', anim: 'face-shake',
+                    browL: 'M 100 120 Q 118 112 134 106', browR: 'M 166 106 Q 182 112 200 120',
+                    mouthL: 'M 128 194 Q 139 186 150 194 Q 161 202 172 194', mouthF: 'M 134 190 Q 150 198 166 190 Z', mouthFO: 0,
+                    eyes: 'open', eyeRY: 17, lidO: 0, blush: 0.2, tears: 0, sweat: 1, anger: 0, think: 0, particle: '' },
+      surprised:  { emoji: '😮', aura: 'rgba(168,85,247,0.38)', aura2: 'rgba(56,189,248,0.25)', anim: 'face-breathe',
+                    browL: 'M 100 100 Q 118 88 135 100', browR: 'M 165 100 Q 182 88 200 100',
+                    mouthL: 'M 138 192 A 12 15 0 1 0 162 192 A 12 15 0 1 0 138 192 Z', mouthF: 'M 138 192 A 12 15 0 1 0 162 192 A 12 15 0 1 0 138 192 Z', mouthFO: 0.95,
+                    eyes: 'open', eyeRY: 21, lidO: 0, blush: 0.25, tears: 0, sweat: 0, anger: 0, think: 0, particle: '❗' },
+      shy:        { emoji: '😳', aura: 'rgba(244,114,182,0.42)', aura2: 'rgba(251,146,60,0.22)', anim: 'face-breathe',
+                    browL: 'M 104 118 Q 118 112 134 114', browR: 'M 166 114 Q 182 112 196 118',
+                    mouthL: 'M 138 192 Q 150 198 162 192', mouthF: 'M 138 192 Q 150 198 162 192 Z', mouthFO: 0,
+                    eyes: 'open', eyeRY: 14, lidO: 0.2, blush: 1, tears: 0, sweat: 0, anger: 0, think: 0, particle: '🌸' },
+      thinking:   { emoji: '🤔', aura: 'rgba(251,191,36,0.28)', aura2: 'rgba(99,102,241,0.28)', anim: 'face-breathe',
+                    browL: 'M 102 118 Q 118 116 135 118', browR: 'M 165 108 Q 182 98 198 110',
+                    mouthL: 'M 136 194 Q 150 190 164 192', mouthF: 'M 136 194 Q 150 190 164 192 Z', mouthFO: 0,
+                    eyes: 'open', eyeRY: 14, lidO: 0.15, blush: 0.15, tears: 0, sweat: 0, anger: 0, think: 1, particle: '💭' },
+      confused:   { emoji: '😕', aura: 'rgba(148,163,184,0.34)', aura2: 'rgba(129,140,248,0.22)', anim: 'face-breathe',
+                    browL: 'M 102 108 Q 118 102 134 112', browR: 'M 166 122 Q 182 118 198 116',
+                    mouthL: 'M 132 195 Q 144 188 154 195 Q 162 199 170 192', mouthF: 'M 134 190 Q 150 198 166 190 Z', mouthFO: 0,
+                    eyes: 'open', eyeRY: 15, lidO: 0.1, blush: 0.15, tears: 0, sweat: 0, anger: 0, think: 1, particle: '' },
+      relieved:   { emoji: '😮‍💨', aura: 'rgba(52,211,153,0.36)', aura2: 'rgba(56,189,248,0.2)', anim: 'face-breathe',
+                    browL: 'M 104 116 Q 119 108 134 115', browR: 'M 166 115 Q 181 108 196 116',
+                    mouthL: 'M 132 190 Q 150 202 168 190', mouthF: 'M 132 190 Q 150 202 168 190 Z', mouthFO: 0,
+                    eyes: 'happy', eyeRY: 14, lidO: 0, blush: 0.45, tears: 0, sweat: 0, anger: 0, think: 0, particle: '🍃' },
+      scared:     { emoji: '😨', aura: 'rgba(71,85,105,0.48)', aura2: 'rgba(139,92,246,0.28)', anim: 'face-shake',
+                    browL: 'M 100 112 Q 118 104 134 98', browR: 'M 166 98 Q 182 104 200 112',
+                    mouthL: 'M 132 196 Q 150 180 168 196 Q 150 208 132 196 Z', mouthF: 'M 132 196 Q 150 180 168 196 Q 150 208 132 196 Z', mouthFO: 0.85,
+                    eyes: 'open', eyeRY: 21, lidO: 0, blush: 0.05, tears: 0, sweat: 1, anger: 0, think: 0, particle: '' },
+      proud:      { emoji: '😎', aura: 'rgba(251,191,36,0.4)', aura2: 'rgba(56,189,248,0.28)', anim: 'face-breathe',
+                    browL: 'M 102 114 Q 119 106 135 113', browR: 'M 165 113 Q 181 106 198 114',
+                    mouthL: 'M 130 188 Q 152 206 172 184', mouthF: 'M 130 188 Q 152 206 172 184 Z', mouthFO: 0.6,
+                    eyes: 'open', eyeRY: 12, lidO: 0.25, blush: 0.4, tears: 0, sweat: 0, anger: 0, think: 0, particle: '🏆' },
+      loving:     { emoji: '😍', aura: 'rgba(244,63,94,0.42)', aura2: 'rgba(244,114,182,0.28)', anim: 'face-bounce',
+                    browL: 'M 103 114 Q 118 106 134 112', browR: 'M 166 112 Q 182 106 197 114',
+                    mouthL: 'M 126 186 Q 150 212 174 186', mouthF: 'M 126 186 Q 150 212 174 186 Z', mouthFO: 0.85,
+                    eyes: 'hearts', eyeRY: 16, lidO: 0, blush: 0.85, tears: 0, sweat: 0, anger: 0, think: 0, particle: '❤️' },
+      sleepy:     { emoji: '😴', aura: 'rgba(100,116,139,0.34)', aura2: 'rgba(51,65,85,0.4)', anim: 'face-breathe',
+                    browL: 'M 104 122 Q 119 118 134 121', browR: 'M 166 121 Q 181 118 196 122',
+                    mouthL: 'M 142 192 A 8 8 0 1 0 158 192 A 8 8 0 1 0 142 192 Z', mouthF: 'M 142 192 A 8 8 0 1 0 158 192 A 8 8 0 1 0 142 192 Z', mouthFO: 0.75,
+                    eyes: 'open', eyeRY: 14, lidO: 0.75, blush: 0.2, tears: 0, sweat: 0, anger: 0, think: 0, particle: '💤' }
+    };
+
+    // =========================================================================
+    // 3. APP STATE
+    // =========================================================================
+    let currentLang = 'ar';
+    let currentMode = 'general'; // 'general' | 'psych'
+    let currentEmotion = 'neutral';
+    let chatHistory = [];
+    let isBusy = false;
+
+    // =========================================================================
+    // 4. FACE EMOTION ENGINE
+    // =========================================================================
+    function setEmotion(key) {
+      const cfg = emotionsConfig[key] || emotionsConfig.neutral;
+      currentEmotion = key;
+
+      // Update aura
+      document.documentElement.style.setProperty('--aura-color', cfg.aura);
+      document.documentElement.style.setProperty('--aura-secondary', cfg.aura2);
+
+      // Update motion class
+      const motionWrap = document.getElementById('face-motion-wrapper');
+      motionWrap.className = `relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center ${cfg.anim}`;
+
+      // Update brows
+      document.getElementById('brow-left').setAttribute('d', cfg.browL);
+      document.getElementById('brow-right').setAttribute('d', cfg.browR);
+
+      // Update mouth
+      document.getElementById('mouth-line').setAttribute('d', cfg.mouthL);
+      document.getElementById('mouth-fill').setAttribute('d', cfg.mouthF);
+      document.getElementById('mouth-fill').setAttribute('opacity', cfg.mouthFO);
+
+      // Update eyes type
+      document.getElementById('eyes-open').setAttribute('opacity', cfg.eyes === 'open' ? 1 : 0);
+      document.getElementById('eyes-happy').setAttribute('opacity', cfg.eyes === 'happy' ? 1 : 0);
+      document.getElementById('eyes-hearts').setAttribute('opacity', cfg.eyes === 'hearts' ? 1 : 0);
+
+      // Update eye height & eyelid
+      document.getElementById('eye-left-white').setAttribute('ry', cfg.eyeRY);
+      document.getElementById('eye-right-white').setAttribute('ry', cfg.eyeRY);
+      document.getElementById('lid-left').setAttribute('opacity', cfg.lidO);
+      document.getElementById('lid-right').setAttribute('opacity', cfg.lidO);
+
+      // Update extras
+      document.getElementById('blush-left').setAttribute('opacity', cfg.blush);
+      document.getElementById('blush-right').setAttribute('opacity', cfg.blush);
+      document.getElementById('tears-group').setAttribute('opacity', cfg.tears);
+      document.getElementById('sweat-group').setAttribute('opacity', cfg.sweat);
+      document.getElementById('anger-mark').setAttribute('opacity', cfg.anger);
+      document.getElementById('thinking-mark').setAttribute('opacity', cfg.think);
+
+      // Update badge
+      document.getElementById('emotion-emoji').textContent = cfg.emoji;
+      document.getElementById('emotion-name').textContent = i18n[currentLang].emotions[key];
+
+      // Spawn floating particles
+      const pWrap = document.getElementById('emotion-particles');
+      pWrap.innerHTML = '';
+      if (cfg.particle) {
+        const positions = ['top-4 left-8', 'top-10 right-6', 'top-20 left-2'];
+        positions.forEach((pos, idx) => {
+          const el = document.createElement('span');
+          el.className = `float-particle absolute ${pos} text-xl select-none`;
+          el.style.animationDelay = `${idx * 0.45}s`;
+          el.textContent = cfg.particle;
+          pWrap.appendChild(el);
+        });
+      }
+
+      // Highlight active emotion button
+      document.querySelectorAll('.emo-btn').forEach(btn => {
+        if (btn.dataset.emotion === key) {
+          btn.className = 'emo-btn px-2 py-2 rounded-xl bg-sky-500/25 border border-sky-400/50 text-sky-100 text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer shadow-sm';
+        } else {
+          btn.className = 'emo-btn px-2 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-[11px] font-medium flex items-center justify-center gap-1 transition cursor-pointer';
+        }
+      });
+    }
+
+    function renderEmotionButtons() {
+      const container = document.getElementById('emotion-buttons');
+      container.innerHTML = '';
+      const labels = i18n[currentLang].emotions;
+      Object.keys(emotionsConfig).forEach(key => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.emotion = key;
+        btn.onclick = () => setEmotion(key);
+        btn.innerHTML = `<span>${emotionsConfig[key].emoji}</span><span class="truncate">${labels[key]}</span>`;
+        container.appendChild(btn);
+      });
+      setEmotion(currentEmotion);
+    }
+
+    // Idle blinking
+    setInterval(() => {
+      if (emotionsConfig[currentEmotion].eyes !== 'open' || currentEmotion === 'sleepy') return;
+      const lidL = document.getElementById('lid-left');
+      const lidR = document.getElementById('lid-right');
+      lidL.setAttribute('opacity', '1');
+      lidR.setAttribute('opacity', '1');
+      setTimeout(() => {
+        const cfg = emotionsConfig[currentEmotion];
+        lidL.setAttribute('opacity', cfg.lidO);
+        lidR.setAttribute('opacity', cfg.lidO);
+      }, 130);
+    }, 3900);
+
+    // Gentle Eye Tracking toward mouse / cursor
+    document.addEventListener('mousemove', (e) => {
+      const svg = document.getElementById('youssef-svg');
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = Math.max(-5, Math.min(5, (e.clientX - cx) / 70));
+      const dy = Math.max(-4, Math.min(4, (e.clientY - cy) / 70));
+      document.getElementById('pupil-left').setAttribute('transform', `translate(${dx}, ${dy})`);
+      document.getElementById('pupil-right').setAttribute('transform', `translate(${dx}, ${dy})`);
+    });
+
+    // =========================================================================
+    // 5. LANGUAGE & MODE SWITCHING
+    // =========================================================================
+    function applyLanguageUI() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById('brand-title').textContent = t.brandTitle;
+      document.getElementById('brand-subtitle').textContent = t.brandSubtitle;
+      document.getElementById('supporters-label').textContent = t.supportersLabel;
+      document.getElementById('supporter-1').textContent = t.supporter1;
+      document.getElementById('supporter-2').textContent = t.supporter2;
+      document.getElementById('special-thanks').textContent = t.specialThanks;
+      document.getElementById('credits-btn-text').textContent = t.creditsBtn;
+      document.getElementById('mode-general-text').textContent = t.modeGeneral;
+      document.getElementById('mode-psych-text').textContent = t.modePsych;
+      document.getElementById('clear-chat-text').textContent = t.clearChat;
+      document.getElementById('upload-ref-text').textContent = t.uploadRef;
+      document.getElementById('ref-photo-note').textContent = t.refNote;
+      document.getElementById('cartoon-note').textContent = t.cartoonNote;
+      document.getElementById('emotions-panel-title').innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i><span>${t.emotionsPanelTitle}</span>`;
+      document.getElementById('emotions-hint').textContent = t.emotionsHint;
+      document.getElementById('user-input').placeholder = t.inputPlaceholder;
+      document.getElementById('thinking-label').textContent = t.thinkingLabel;
+
+      // Modal texts
+      document.getElementById('modal-title').textContent = t.modalTitle;
+      document.getElementById('modal-subtitle').textContent = t.modalSubtitle;
+      document.getElementById('modal-s1').textContent = t.supporter1;
+      document.getElementById('modal-s2').textContent = t.supporter2;
+      document.getElementById('modal-s-role').textContent = t.modalRole;
+      document.getElementById('modal-s-role2').textContent = t.modalRole;
+      document.getElementById('modal-brother').textContent = t.specialThanks;
+      document.getElementById('modal-brother-note').textContent = t.modalBrotherNote;
+      document.getElementById('modal-close-btn').textContent = t.close;
+
+      updateModeUI();
+      renderEmotionButtons();
+      renderQuickPrompts();
+    }
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      applyLanguageUI();
+      clearChat();
+    }
+
+    function updateModeUI() {
+      const t = i18n[currentLang];
+      const genBtn = document.getElementById('mode-general-btn');
+      const psyBtn = document.getElementById('mode-psych-btn');
+
+      if (currentMode === 'general') {
+        document.body.classList.remove('mode-psych');
+        genBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-sky-500/25 text-sky-200 border border-sky-400/30 cursor-pointer flex items-center gap-1.5';
+        psyBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white border border-transparent cursor-pointer flex items-center gap-1.5';
+        document.getElementById('chat-mode-title').textContent = t.chatGeneralTitle;
+        document.getElementById('chat-mode-desc').textContent = t.chatGeneralDesc;
+      } else {
+        document.body.classList.add('mode-psych');
+        psyBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-teal-500/25 text-teal-200 border border-teal-400/30 cursor-pointer flex items-center gap-1.5';
+        genBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white border border-transparent cursor-pointer flex items-center gap-1.5';
+        document.getElementById('chat-mode-title').textContent = t.chatPsychTitle;
+        document.getElementById('chat-mode-desc').textContent = t.chatPsychDesc;
+      }
+      renderQuickPrompts();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      updateModeUI();
+      setEmotion(mode === 'psych' ? 'empathetic' : 'happy');
+      clearChat();
+    }
+
+    function renderQuickPrompts() {
+      const t = i18n[currentLang];
+      const wrap = document.getElementById('quick-prompts');
+      wrap.innerHTML = '';
+      const prompts = currentMode === 'psych' ? t.quickPsych : t.quickGeneral;
+      prompts.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] text-slate-200 transition cursor-pointer';
+        b.textContent = p;
+        b.onclick = () => {
+          document.getElementById('user-input').value = p;
+          handleSendMessage();
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    // =========================================================================
+    // 6. REFERENCE PHOTO UPLOAD (Optional Preview)
+    // =========================================================================
+    function handleRefPhotoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('ref-photo-img').src = ev.target.result;
+        document.getElementById('ref-photo-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearRefPhoto() {
+      document.getElementById('ref-photo-input').value = '';
+      document.getElementById('ref-photo-preview-wrap').classList.add('hidden');
+    }
+
+    // Modal Controls
+    function openSupportersModal() {
+      const m = document.getElementById('supporters-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeSupportersModal() {
+      const m = document.getElementById('supporters-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 7. CHAT UI & GEMINI API INTEGRATION
+    // =========================================================================
+    function formatSimpleMarkdown(text) {
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    function appendMessage(role, text, emotionKey = null) {
+      const area = document.getElementById('chat-messages');
+      const row = document.createElement('div');
+      row.className = `msg-in flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+
+      const bubble = document.createElement('div');
+      if (role === 'user') {
+        bubble.className = 'max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-te-sm px-4 py-2.5 bg-gradient-to-br from-sky-500 to-indigo-600 text-white text-sm shadow-md';
+        bubble.innerHTML = formatSimpleMarkdown(text);
+      } else {
+        const emoBadge = emotionKey && emotionsConfig[emotionKey]
+          ? `<div class="inline-flex items-center gap-1 px-2 py-0.5 mb-1.5 rounded-full bg-white/10 text-[10px] font-semibold text-sky-200">${emotionsConfig[emotionKey].emoji} ${i18n[currentLang].emotions[emotionKey]}</div><br/>`
+          : '';
+        bubble.className = 'max-w-[88%] sm:max-w-[80%] rounded-2xl rounded-ts-sm px-4 py-3 bg-slate-800/85 border border-white/10 text-slate-100 text-sm leading-relaxed shadow-md';
+        bubble.innerHTML = emoBadge + formatSimpleMarkdown(text);
+      }
+
+      row.appendChild(bubble);
+      area.appendChild(row);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function clearChat() {
+      chatHistory = [];
+      const area = document.getElementById('chat-messages');
+      area.innerHTML = '';
+      const t = i18n[currentLang];
+      const welcome = currentMode === 'psych' ? t.welcomePsych : t.welcomeGeneral;
+      const startEmo = currentMode === 'psych' ? 'empathetic' : 'happy';
+      setEmotion(startEmo);
+      appendMessage('assistant', welcome, startEmo);
+    }
+
+    function handleInputKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSendMessage();
+      }
+    }
+
+    async function callGeminiAPI(userText) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const langNames = {
+        ar: 'Arabic', en: 'English', ja: 'Japanese', tr: 'Turkish', fr: 'French', hi: 'Hindi', es: 'Spanish'
+      };
+      const emotionKeys = Object.keys(emotionsConfig).join(', ');
+      const modeInstruction = currentMode === 'psych'
+        ? 'You are in PSYCHOLOGICAL SUPPORT mode. Be deeply empathetic, gentle, comforting, calm, and supportive. Validate the user’s feelings without judging. Remind gently if needed that for emergencies a professional should be contacted.'
+        : 'You are in GENERAL CONVERSATION mode. Be friendly, engaging, thoughtful, witty, and helpful in discussing any topic or idea.';
+
+      const systemPrompt = `You are "مساعد يوسف" (Youssef Assistant), an expressive, warm AI companion with an animated cartoon face.
+Always reply in ${langNames[currentLang]}.
+${modeInstruction}
+CRITICAL: Start your response with an exact emotion tag on the first line in this format:
+[EMOTION:key]
+where "key" is chosen from: ${emotionKeys}.
+Choose the emotion that best matches your response and empathy for the user. Then write your natural reply right after the tag.`;
+
+      const contents = [
+        ...chatHistory.slice(-8).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.text }] })),
+        { role: 'user', parts: [{ text: userText }] }
+      ];
+
+      const payload = {
+        contents,
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          return raw;
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    function simulateSpeaking(durationMs = 1500) {
+      const face = document.getElementById('cartoon-face');
+      face.classList.add('speaking');
+      setTimeout(() => face.classList.remove('speaking'), durationMs);
+    }
+
+    async function handleSendMessage(e) {
+      if (e) e.preventDefault();
+      if (isBusy) return;
+
+      const input = document.getElementById('user-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      appendMessage('user', text);
+      chatHistory.push({ role: 'user', text });
+
+      isBusy = true;
+      setEmotion('thinking');
+      document.getElementById('typing-indicator').classList.remove('hidden');
+
+      try {
+        const rawReply = await callGeminiAPI(text);
+        let chosenEmo = currentMode === 'psych' ? 'empathetic' : 'happy';
+        let cleanReply = rawReply.trim();
+
+        const match = cleanReply.match(/^\[EMOTION:([a-z]+)\]\s*/i);
+        if (match && emotionsConfig[match[1].toLowerCase()]) {
+          chosenEmo = match[1].toLowerCase();
+          cleanReply = cleanReply.replace(match[0], '').trim();
+        }
+
+        setEmotion(chosenEmo);
+        simulateSpeaking(Math.min(2800, Math.max(900, cleanReply.length * 22)));
+        appendMessage('assistant', cleanReply, chosenEmo);
+        chatHistory.push({ role: 'assistant', text: cleanReply });
+      } catch (err) {
+        setEmotion('confused');
+        const fallbackMsg = currentLang === 'ar'
+          ? 'عذراً، واجهت مشكلة مؤقتة في الاتصال. حاول إرسال رسالتك مرة أخرى!'
+          : 'Sorry, I had a brief connection issue. Please try sending your message again!';
+        appendMessage('assistant', fallbackMsg, 'confused');
+      } finally {
+        isBusy = false;
+        document.getElementById('typing-indicator').classList.add('hidden');
+      }
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguageUI();
+      clearChat();
+    });
+  </script>
+</body>
+</html>
